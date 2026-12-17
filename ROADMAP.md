@@ -6,6 +6,8 @@ Build one small infrastructure project that a reviewer can understand, reproduce
 
 **Portfolio question:** Can a second operator build a small Linux service, diagnose a failed backend, and restore a known-good configuration using this repository?
 
+**First proof:** run the [disposable Debian HTTP exercise](docs/runbooks/foundation.md#run-the-http-proof). Publish the CI run as evidence of deployment, idempotence, a failed readiness check, and content recovery. The container proves that behavior independently of the homelab; the next stage must validate SSH, service management, and network isolation in a real guest before claiming a virtualized deployment.
+
 1. **Plan:** measure spare RAM, storage, and CPU under existing load; agree on isolation, capacity limits, and the rollback path before provisioning.
 2. **Build:** start with one Debian web guest and a synthetic page. Automate the setup with Ansible, run it twice, and grow to the [isolated HAProxy topology](docs/architecture/foundation.md) only once there is room.
 3. **Operate:** use HTTP responses, health checks, and logs to show which backend serves traffic. Where the full setup fits, document the impact and recovery of one backend failure. Restore a known-good configuration in a disposable target.

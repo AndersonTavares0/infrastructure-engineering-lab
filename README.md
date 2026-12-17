@@ -6,9 +6,9 @@ A reproducible, local infrastructure lab for a fictional company. The goal is to
 
 ## Current state
 
-Repository governance and hosted checks are in place. The first infrastructure milestone, `v0.1.0`, is **planned**. Provisioning, failover, restore and capacity measurements are pending.
+The [executable HTTP proof](docs/runbooks/foundation.md#run-the-http-proof) applies the Ansible configuration, checks the actual Nginx response, verifies a no-op second apply, and checks recovery from missing content in disposable Debian. [GitHub Actions](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/workflows/ci.yml) records each run.
 
-The first portfolio milestone is a reproducible Linux web service with a documented failure and recovery. Start with one backend. If the host has enough capacity, extend to HAProxy and two web servers with an Ansible controller and isolated test networks. The host has 16 GB of RAM shared with other workloads, and all guests share the same failure domain.
+The Proxmox deployment remains **planned**. Start with one backend after measuring capacity. Extend to HAProxy and a second web server if the resources and the experiment justify it. The host has 16 GB of RAM shared with other workloads, and all guests share the same failure domain.
 
 ## Explore the lab
 

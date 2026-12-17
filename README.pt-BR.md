@@ -6,9 +6,9 @@ Um laboratório local e reproduzível de infraestrutura para uma empresa fictíc
 
 ## Estado atual
 
-A governança do repositório e as verificações hospedadas estão configuradas. O primeiro marco de infraestrutura, `v0.1.0`, está **planejado**. Provisionamento, failover, restauração e medições de capacidade estão pendentes.
+A [prova HTTP executável](docs/runbooks/foundation.md#run-the-http-proof) aplica a configuração Ansible, verifica a resposta real do Nginx, confirma que a segunda aplicação não muda nada e verifica a recuperação de conteúdo ausente em um Debian descartável. O [GitHub Actions](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/workflows/ci.yml) registra cada execução.
 
-O primeiro marco de portfólio é um serviço web Linux reproduzível, com falha e recuperação documentadas. Comece com um backend. Se houver capacidade, a topologia evolui para HAProxy e dois servidores web, com controlador Ansible e redes de teste isoladas. O host tem 16 GB de RAM compartilhados com outras cargas, e todas as VMs compartilham o mesmo domínio de falha.
+A implantação no Proxmox permanece **planejada**. Comece com um backend após medir a capacidade. Evolua para HAProxy e um segundo servidor web se os recursos e o experimento justificarem. O host tem 16 GB de RAM compartilhados com outras cargas, e todas as VMs compartilham o mesmo domínio de falha.
 
 ## Explore o laboratório
 
