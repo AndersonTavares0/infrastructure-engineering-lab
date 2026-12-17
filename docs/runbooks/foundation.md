@@ -1,6 +1,21 @@
 # Practice guide: Linux foundation
 
-**Status:** planned. The commands below are read-only checks to run in an authorized lab session, after the corresponding phase exists. Use names/endpoints from the local inventory and record actual results.
+## Run the HTTP proof
+
+From the repository root, with Podman available:
+
+```bash
+podman build --tag localhost/lab-http-foundation:proof labs/http-foundation
+podman run --rm --network none --pull never localhost/lab-http-foundation:proof
+```
+
+The build downloads Debian packages. At runtime, the container has no external network and publishes no ports. Its test runs Nginx and checks the page and readiness over loopback, reapplies Ansible and requires `changed=0`, then moves the synthetic page aside inside the container. Readiness must return `503` before reapplying and `200` after; the recovered page must match the source byte for byte. A failed assertion exits nonzero and fails `Lab checks`. Package versions and the actual results appear in the run log.
+
+This exercise uses a local Ansible connection and starts Nginx directly. SSH, systemd, Proxmox networking, failover, and recovery from backup are not validated by this test.
+
+## Plan the first guest
+
+**Status:** planned. The checks below are for an authorized lab session after the corresponding stage exists. Use names and endpoints from the local inventory and record actual results.
 
 | Step | Problem and hands-on task | Verification / completion criteria |
 | --- | --- | --- |

@@ -1,0 +1,26 @@
+---
+- name: Configure the disposable HTTP backend
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  vars:
+    ansible_python_interpreter: "{{ ansible_playbook_python }}"
+  tasks:
+    - name: Create the document root
+      ansible.builtin.file:
+        path: /srv/lab-http
+        state: directory
+        mode: "0755"
+
+    - name: Install the synthetic page
+      ansible.builtin.copy:
+        src: files/index.html
+        dest: /srv/lab-http/index.html
+        mode: "0644"
+
+    - name: Install and validate the sandbox Nginx configuration
+      ansible.builtin.copy:
+        src: files/nginx.conf
+        dest: /etc/nginx/lab-http.conf
+        mode: "0644"
+        validate: /usr/sbin/nginx -t -c %s

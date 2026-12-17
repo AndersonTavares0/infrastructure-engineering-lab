@@ -1,0 +1,10 @@
+FROM docker.io/library/debian:13-slim
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends ansible-core curl nginx \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /lab
+COPY deploy.yml verify.sh ./
+COPY files/ ./files/
+CMD ["bash", "verify.sh"]

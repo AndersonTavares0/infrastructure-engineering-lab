@@ -76,6 +76,12 @@ jobs:
       - name: Scan Git history for secrets
         run: gitleaks git --redact --no-banner .
 
+      - name: Prove HTTP deployment and recovery
+        run: |
+          shellcheck labs/http-foundation/verify.sh
+          podman build --tag localhost/lab-http-foundation:ci labs/http-foundation
+          podman run --rm --network none --pull never localhost/lab-http-foundation:ci
+
   deliver:
     name: Package verified source
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
