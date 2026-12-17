@@ -8,12 +8,12 @@ A reproducible, local infrastructure lab for a fictional company. The goal is to
 
 Repository governance and hosted checks are in place. The first infrastructure milestone, `v0.1.0`, is **planned**. Provisioning, failover, restore and capacity measurements are pending.
 
-The initial design puts HAProxy and two small Linux web servers on one Proxmox host, with an Ansible controller and isolated test networks. The target hardware has 16 GB of RAM shared with other workloads; the design budget is provisional. Two backends let us test service failover. All guests still share the same failure domain.
+The first portfolio milestone is a reproducible Linux web service with a documented failure and recovery. Start with one backend. If the host has enough capacity, extend to HAProxy and two web servers with an Ansible controller and isolated test networks. The host has 16 GB of RAM shared with other workloads, and all guests share the same failure domain.
 
 ## Explore the lab
 
-- [Roadmap](ROADMAP.md) — milestones, priorities and exit criteria.
-- [Initial research](docs/research/initial-survey.md) — public references, job requirements and trade-offs (Portuguese).
+- [Roadmap](ROADMAP.md) — the first demonstration and optional experiments.
+- [Initial research](docs/research/initial-survey.md) — public references, job requirements and trade-offs.
 - [Foundation architecture](docs/architecture/foundation.md) — topology, trust boundaries, addressing and capacity planning.
 - [Foundation runbook](docs/runbooks/foundation.md) — the planned build, verification and rollback sequence.
 - [Incident library](incidents/README.md) — planned exercises and the evidence format.
