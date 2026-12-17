@@ -3,7 +3,7 @@ description: Propose one actionable outcome for the lab.
 body:
   - type: markdown
     attributes:
-      value: Search existing issues and the roadmap first. Keep subtasks in one checklist and use synthetic examples. Report vulnerabilities privately.
+      value: Write in English and search existing issues and the roadmap first. Keep subtasks in one checklist, use synthetic examples, and report vulnerabilities privately.
   - type: dropdown
     id: type
     attributes:

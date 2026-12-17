@@ -8,11 +8,11 @@ Um laboratório local e reproduzível de infraestrutura para uma empresa fictíc
 
 A governança do repositório e as verificações hospedadas estão configuradas. O primeiro marco de infraestrutura, `v0.1.0`, está **planejado**. Provisionamento, failover, restauração e medições de capacidade estão pendentes.
 
-O desenho inicial coloca HAProxy e dois servidores web Linux pequenos em um host Proxmox, com um controlador Ansible e redes de teste isoladas. O host tem 16 GB de RAM compartilhados com outras cargas; o orçamento do desenho é provisório. Dois backends permitem testar failover de serviço. Todas as VMs ainda compartilham o mesmo domínio de falha.
+O primeiro marco de portfólio é um serviço web Linux reproduzível, com falha e recuperação documentadas. Comece com um backend. Se houver capacidade, a topologia evolui para HAProxy e dois servidores web, com controlador Ansible e redes de teste isoladas. O host tem 16 GB de RAM compartilhados com outras cargas, e todas as VMs compartilham o mesmo domínio de falha.
 
 ## Explore o laboratório
 
-- [Roadmap](ROADMAP.md) — marcos, prioridades e critérios de conclusão.
+- [Roadmap](ROADMAP.md) — primeira demonstração e experimentos opcionais.
 - [Pesquisa inicial](docs/research/initial-survey.md) — referências públicas, requisitos de vagas e decisões técnicas.
 - [Arquitetura da fundação](docs/architecture/foundation.md) — topologia, fronteiras de confiança, endereçamento e planejamento de capacidade.
 - [Runbook da fundação](docs/runbooks/foundation.md) — sequência planejada de implementação, verificação e rollback.

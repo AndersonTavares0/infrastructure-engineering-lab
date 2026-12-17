@@ -1,6 +1,6 @@
 ## Problem and change
 
-<!-- Explain the outcome and link an existing issue only if useful. -->
+<!-- Explain the outcome in English and link an existing issue only if useful. -->
 
 ## Verification
 
