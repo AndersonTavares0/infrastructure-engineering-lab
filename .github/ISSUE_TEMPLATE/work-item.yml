@@ -1,0 +1,29 @@
+name: Bug or scoped deliverable
+description: Propose one actionable outcome for the lab.
+body:
+  - type: markdown
+    attributes:
+      value: Search existing issues and the roadmap first. Keep subtasks in one checklist and use synthetic examples. Report vulnerabilities privately.
+  - type: dropdown
+    id: type
+    attributes:
+      label: Type
+      options:
+        - Bug
+        - Scoped deliverable
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Problem and scope
+      description: What is wrong or missing? For a bug, include the revision and sanitized symptoms.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: How can another person verify that this outcome is complete?
+    validations:
+      required: true
