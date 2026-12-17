@@ -1,24 +1,25 @@
 # Infrastructure Engineering Lab
 
-Um laboratório local e reproduzível de infraestrutura para uma empresa fictícia. O objetivo é demonstrar como implementar, operar e recuperar serviços Linux usando automação versionada, falhas controladas e resultados verificáveis.
+Um portfólio prático de engenharia de infraestrutura: colocar um serviço no ar, observar como ele falha e verificar se a recuperação funcionou.
 
 [Read in English](README.md)
 
-## Estado atual
+## Caso 01 — O servidor estava no ar, mas a página sumiu
 
-A [prova HTTP executável](docs/runbooks/foundation.md#run-the-http-proof) aplica a configuração Ansible, verifica a resposta real do Nginx, confirma que a segunda aplicação não muda nada e verifica a recuperação de conteúdo ausente em um Debian descartável. O [GitHub Actions](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/workflows/ci.yml) registra cada execução.
+O processo do Nginx pode estar rodando mesmo quando o usuário não consegue acessar a página. Neste exercício, o teste moveu a página de lugar em um container Debian descartável. O endpoint de prontidão retornou **HTTP 503**. Ao reaplicar o playbook Ansible, o arquivo foi restaurado, o endpoint voltou a **HTTP 200** e a página servida ficou idêntica à original, byte por byte.
 
-A implantação no Proxmox permanece **planejada**. Comece com um backend após medir a capacidade. Evolua para HAProxy e um segundo servidor web se os recursos e o experimento justificarem. O host tem 16 GB de RAM compartilhados com outras cargas, e todas as VMs compartilham o mesmo domínio de falha.
+| O que a execução verificou | Resultado observado |
+| --- | --- |
+| O serviço saudável entrega a página esperada. | HTTP 200 e conteúdo idêntico |
+| Reaplicar a mesma configuração não altera o ambiente. | `changed=0` na segunda aplicação |
+| A ausência da página sinaliza indisponibilidade, e a automação a restaura. | Prontidão `200 → 503 → 200`; uma tarefa alterada durante a recuperação |
 
-## Explore o laboratório
+[Ver a execução no GitHub Actions](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/runs/50045518088/job/154278408265) · [Reproduzir localmente](docs/runbooks/foundation.md#run-the-http-proof) · [Ver o código do teste](labs/http-foundation/verify.sh)
 
-- [Roadmap](ROADMAP.md) — primeira demonstração e experimentos opcionais.
-- [Pesquisa inicial](docs/research/initial-survey.md) — referências públicas, requisitos de vagas e decisões técnicas.
-- [Arquitetura da fundação](docs/architecture/foundation.md) — topologia, fronteiras de confiança, endereçamento e planejamento de capacidade.
-- [Runbook da fundação](docs/runbooks/foundation.md) — sequência planejada de implementação, verificação e rollback.
-- [Biblioteca de incidentes](incidents/README.md) — exercícios planejados e formato de evidências.
-- [Contribuição](CONTRIBUTING.md) e [política de segurança](SECURITY.md) — fluxo de mudanças e reporte privado.
+## O próximo caso
 
-Revise o desenho e as premissas de capacidade antes de testar o laboratório. O repositório usa exemplos fictícios e é independente de qualquer empregador ou ambiente de produção.
+O próximo caso pergunta se dá para operar o mesmo serviço em uma VM Proxmox isolada: configurar por SSH, gerenciar com systemd e verificar quais caminhos de rede são acessíveis. Isso ainda está planejado. A execução no container comprova o comportamento HTTP e a recuperação do conteúdo naquele ambiente.
 
-Distribuído sob a [licença MIT](LICENSE).
+**Material de apoio:** [Roadmap](ROADMAP.md) · [Arquitetura](docs/architecture/foundation.md) · [Runbook](docs/runbooks/foundation.md) · [Biblioteca de incidentes](incidents/README.md) · [Pesquisa](docs/research/initial-survey.md)
+
+Projeto independente com dados fictícios. [Contribuição](CONTRIBUTING.md) · [Segurança](SECURITY.md) · [Licença MIT](LICENSE)

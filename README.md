@@ -1,24 +1,25 @@
 # Infrastructure Engineering Lab
 
-A reproducible, local infrastructure lab for a fictional company. The goal is to demonstrate how to build, operate and recover Linux services through versioned automation, controlled failures and verifiable results.
+A hands-on infrastructure engineering portfolio: build a service, see how it fails, and verify that the recovery worked.
 
 [Leia em português](README.pt-BR.md)
 
-## Current state
+## Case 01 — The server was running, but the page was gone
 
-The [executable HTTP proof](docs/runbooks/foundation.md#run-the-http-proof) applies the Ansible configuration, checks the actual Nginx response, verifies a no-op second apply, and checks recovery from missing content in disposable Debian. [GitHub Actions](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/workflows/ci.yml) records each run.
+An Nginx process can be running while its users still can't get the page they need. In this exercise, a test moved the page aside in a disposable Debian container. The readiness endpoint returned **HTTP 503**. Reapplying the Ansible playbook restored the file; readiness returned **HTTP 200**, and the served page matched the original byte for byte.
 
-The Proxmox deployment remains **planned**. Start with one backend after measuring capacity. Extend to HAProxy and a second web server if the resources and the experiment justify it. The host has 16 GB of RAM shared with other workloads, and all guests share the same failure domain.
+| What the run verified | Observed result |
+| --- | --- |
+| A healthy service serves the expected page. | HTTP 200 and matching content |
+| An unchanged configuration stays unchanged. | `changed=0` on the second apply |
+| A missing page makes the service unready, and automation restores it. | Readiness `200 → 503 → 200`; one task changed during recovery |
 
-## Explore the lab
+[See the passing CI run](https://github.com/AndersonTavares0/infrastructure-engineering-lab/actions/runs/50045518088/job/154278408265) · [Run it locally](docs/runbooks/foundation.md#run-the-http-proof) · [Inspect the test](labs/http-foundation/verify.sh)
 
-- [Roadmap](ROADMAP.md) — the first demonstration and optional experiments.
-- [Initial research](docs/research/initial-survey.md) — public references, job requirements and trade-offs.
-- [Foundation architecture](docs/architecture/foundation.md) — topology, trust boundaries, addressing and capacity planning.
-- [Foundation runbook](docs/runbooks/foundation.md) — the planned build, verification and rollback sequence.
-- [Incident library](incidents/README.md) — planned exercises and the evidence format.
-- [Contributing](CONTRIBUTING.md) and [security policy](SECURITY.md) — change flow and private reporting.
+## Where it goes next
 
-Review the design and capacity assumptions before trying the lab. The repository uses synthetic examples and operates independently of any employer or production environment.
+The next case asks whether the same service can be operated on a single isolated Proxmox VM: configure it over SSH, manage it with systemd, and check which network paths are reachable. That's planned. The container run demonstrates HTTP behavior and content recovery within the sandbox.
 
-Licensed under the [MIT License](LICENSE).
+**Behind the cases:** [Roadmap](ROADMAP.md) · [Architecture](docs/architecture/foundation.md) · [Runbook](docs/runbooks/foundation.md) · [Incident library](incidents/README.md) · [Research](docs/research/initial-survey.md)
+
+Independent project using synthetic data. [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md) · [MIT License](LICENSE)
